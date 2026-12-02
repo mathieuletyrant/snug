@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
 
+# The mathieu-release GitHub App: its id isn't a secret (its page is public), its key is.
+env:
+  RELEASE_APP_ID: "6021334"
+
 permissions:
   contents: write
   pull-requests: write
@@ -17,9 +21,16 @@ jobs:
       created: ${{ steps.release.outputs.release_created }}
       version: ${{ steps.release.outputs.version }}
     steps:
+      # As the App, not GITHUB_TOKEN: the release PR then gets its CI run like any other PR.
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ env.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
       - uses: googleapis/release-please-action@v4
         id: release
         with:
+          token: ${{ steps.app.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
@@ -58,3 +69,24 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # Once the image is on ghcr.io, the store's Renovate runs at once instead of at its next hourly pass.
+  store:
+    needs: [release, image]
+    if: needs.release.outputs.created == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ env.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: umbrel-community-app-store
+      - name: Tell the store the image is out
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          VERSION: ${{ needs.release.outputs.version }}
+        run: |
+          gh api "repos/${{ github.repository_owner }}/umbrel-community-app-store/dispatches" \
+            -f event_type=image-published -f "client_payload[app]=mathieu-snug" -f "client_payload[version]=$VERSION"
