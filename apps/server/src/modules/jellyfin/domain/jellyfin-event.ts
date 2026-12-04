@@ -22,9 +22,10 @@ export type JellyfinEvent =
   | { kind: "ignored"; reason: string };
 
 const truthy = (v: unknown) => v === true || (typeof v === "string" && v.toLowerCase() === "true");
-const int = (v: unknown) => {
-  const n = typeof v === "number" ? v : Number.parseInt(String(v ?? ""), 10);
-  return Number.isFinite(n) ? n : undefined;
+/** A whole number from `min` up, as a number or a numeric string ("1.5" and "3abc" are not). */
+const int = (v: unknown, min = Number.MIN_SAFE_INTEGER) => {
+  const n = typeof v === "number" ? v : typeof v === "string" && v.trim() ? Number(v) : Number.NaN;
+  return Number.isSafeInteger(n) && n >= min ? n : undefined;
 };
 const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : undefined);
 
@@ -38,8 +39,8 @@ export function parseJellyfinEvent(body: Record<string, unknown>): JellyfinEvent
   if (!watched && !started) return { kind: "ignored", reason: `${type ?? "Unknown"} event without a completed watch` };
   if (body.ItemType !== "Episode") return { kind: "ignored", reason: `${str(body.ItemType) ?? "Item"} is not an episode` };
 
-  const season = int(body.SeasonNumber);
-  const number = int(body.EpisodeNumber);
+  const season = int(body.SeasonNumber, 0);
+  const number = int(body.EpisodeNumber, 1);
   const seriesName = str(body.SeriesName);
   if (season === undefined || number === undefined || !seriesName) {
     return { kind: "ignored", reason: t().webhook.incomplete };

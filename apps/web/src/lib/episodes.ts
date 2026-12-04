@@ -16,3 +16,6 @@ export function nextAired(series: Pick<SeriesDetail, "next" | "seasons">) {
     ?.episodes.some((episode) => episode.number === next.number && episode.aired);
   return aired ? next : null;
 }
+
+/** The current season: the Next Episode's, or the last one once caught up; undefined without seasons. */
+export const currentSeason = (series: Pick<SeriesDetail, "next" | "seasons">) => series.next?.season ?? series.seasons.at(-1)?.number;

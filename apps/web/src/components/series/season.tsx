@@ -3,7 +3,7 @@ import type { SeriesDetail } from "@snug/shared";
 import { Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { api, queryClient } from "@/api";
-import { earlierUnwatched } from "@/lib/episodes";
+import { currentSeason, earlierUnwatched } from "@/lib/episodes";
 import { CatchUp } from "@/components/catch-up";
 import { EpisodeTitle } from "@/components/spoilers";
 import { usePreferences } from "@/components/preferences";
@@ -24,9 +24,7 @@ export function Season({ series, season }: { series: SeriesDetail; season: Seaso
   const aired = season.episodes.filter((episode) => episode.aired).length;
   const [open, setOpen] = useState(watched > 0 && watched < aired);
   const { seasonProgress, showRatings } = usePreferences();
-  // The current season: the Next Episode's, or the last one once caught up.
-  const current = series.next?.season ?? series.seasons.at(-1)?.number;
-  const showProgress = aired > 0 && (seasonProgress === "all" || season.number === current);
+  const showProgress = aired > 0 && (seasonProgress === "all" || season.number === currentSeason(series));
   const base = `/series/${series.seriesId}`;
   const title = (series.namedSeasons && season.name) || t.series.season(season.number);
 

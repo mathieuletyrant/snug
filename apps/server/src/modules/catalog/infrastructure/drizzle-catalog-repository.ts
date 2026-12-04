@@ -3,7 +3,14 @@ import type { Db } from "@/shared/db";
 import type { CatalogRepository, Episode, Series } from "@/modules/catalog/domain/series";
 import { episodes, seasons, series } from "./schema";
 
+/**
+ * Series are read on every home, library and calendar but only written by a refresh, so they are kept in memory
+ * once read. Every write goes through `save` or `setTvdbId`, which drop the Series to read it back from the database.
+ * ponytail: one process owns the database; share invalidation if Snug ever runs several.
+ */
 export class DrizzleCatalogRepository implements CatalogRepository {
+  private readonly cache = new Map<number, Series>();
+
   constructor(private readonly db: Db) {}
 
   async get(tmdbId: number) {
@@ -11,9 +18,18 @@ export class DrizzleCatalogRepository implements CatalogRepository {
   }
 
   async getMany(tmdbIds: readonly number[]) {
+    const missing = tmdbIds.filter((id) => !this.cache.has(id));
+    if (missing.length) for (const [id, entry] of this.load(missing)) this.cache.set(id, entry);
     const result = new Map<number, Series>();
-    if (!tmdbIds.length) return result;
-    const ids = [...tmdbIds];
+    for (const id of tmdbIds) {
+      const cached = this.cache.get(id);
+      if (cached) result.set(id, cached);
+    }
+    return result;
+  }
+
+  private load(ids: number[]) {
+    const result = new Map<number, Series>();
     const rows = this.db.select().from(series).where(inArray(series.tmdbId, ids)).all();
     for (const row of rows) result.set(row.tmdbId, { ...row, episodes: [], seasonNames: {} });
     const eps = this.db
@@ -39,10 +55,12 @@ export class DrizzleCatalogRepository implements CatalogRepository {
       const named = Object.entries(seasonNames).map(([number, name]) => ({ seriesId: row.tmdbId, number: Number(number), name }));
       if (named.length) tx.insert(seasons).values(named).run();
     });
+    this.cache.delete(row.tmdbId);
   }
 
   async setTvdbId(tmdbId: number, tvdbId: number | null) {
     this.db.update(series).set({ tvdbId }).where(eq(series.tmdbId, tmdbId)).run();
+    this.cache.delete(tmdbId);
   }
 
   async stale(tmdbIds: readonly number[], before: Date) {
