@@ -90,8 +90,8 @@ export function parseCsvImport(text: string): CsvRow[] {
 
   const problems: string[] = [];
   const rows: CsvRow[] = [];
-  lines.forEach((cells, i) => {
-    const line = i + 2;
+  lines.forEach((cells, rowIndex) => {
+    const line = rowIndex + 2;
     const get = (column: (typeof COLUMNS)[number]) => {
       const at = index.get(column);
       return at === undefined ? "" : (cells[at] ?? "").trim();

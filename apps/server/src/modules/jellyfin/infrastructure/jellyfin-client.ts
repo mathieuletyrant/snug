@@ -39,7 +39,7 @@ export class JellyfinClient {
 
   async episodeId(seriesId: string, season: number, number: number): Promise<string | null> {
     const { Items } = await this.get<{ Items: Item[] }>(`/Shows/${seriesId}/Episodes?season=${season}`);
-    return Items.find((e) => e.ParentIndexNumber === season && e.IndexNumber === number)?.Id ?? null;
+    return Items.find((item) => item.ParentIndexNumber === season && item.IndexNumber === number)?.Id ?? null;
   }
 
   /**

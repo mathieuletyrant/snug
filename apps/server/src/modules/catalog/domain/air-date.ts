@@ -2,7 +2,7 @@ import { atHourIn, today } from "@/shared/day";
 
 /**
  * Roughly when a Series' Episodes come out on their TMDB date, a day in the country of origin with no time: close
- * enough to tell the Day they air in the instance's time zone (see ADR 0005). Platforms first, then prime time
+ * enough to tell the Day they air in the instance's time zone. Platforms first, then prime time
  * in the country of origin.
  * ponytail: guessed release hours; add a line when a Series lands on the wrong Day.
  */

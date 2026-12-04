@@ -136,4 +136,4 @@ Fully automatic, driven by [Conventional Commits](https://www.conventionalcommit
 1. Every push to `main` opens or updates a **release PR** with the next version and the CHANGELOG.
 2. Merging it creates the tag and GitHub release, then builds and publishes the Docker image.
 
-📖 Vocabulary: [GLOSSARY.md](GLOSSARY.md) · 🧭 Decisions: [docs/adr](docs/adr)
+📖 Vocabulary: [GLOSSARY.md](GLOSSARY.md)

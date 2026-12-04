@@ -65,4 +65,4 @@ test("every Watch outside the duplicate window is kept; one within 10 minutes of
       expect(history.filter((event) => event.outcome !== "watched").length).toBeLessThanOrEqual(100);
     },
     100,
-  ));
+  ), 60_000); // ~20 s on a loaded machine

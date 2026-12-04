@@ -11,7 +11,7 @@ const series = (overview: string, names: string[]): Series => ({
   posterPath: null,
   backdropPath: "/en.jpg",
   ended: true,
-  episodes: names.map((name, i) => ({ season: 1, number: i + 1, name, airDate: "2017-12-01" })),
+  episodes: names.map((name, index) => ({ season: 1, number: index + 1, name, airDate: "2017-12-01" })),
   fetchedAt: new Date(),
 });
 

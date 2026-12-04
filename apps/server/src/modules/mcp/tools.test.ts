@@ -106,8 +106,8 @@ test("find_series: the 3 best TMDB results of each title", async () => {
 
 test("import: 200 series and 6 000 episodes in one call, sent again without duplicates", async () => {
   const { call, tracking, repo } = await setup();
-  const batch = Array.from({ length: 200 }, (_, i) => ({
-    tmdbId: 1000 + i,
+  const batch = Array.from({ length: 200 }, (_, index) => ({
+    tmdbId: 1000 + index,
     watched: [1, 2, 3].map((season) => ({ season, episodes: "1-10", watchedAt: "2024-02-18" })),
   }));
   expect(await call("import", { series: batch })).toEqual({ series: 200, episodes: 6000 });

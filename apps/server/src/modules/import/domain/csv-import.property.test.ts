@@ -43,7 +43,7 @@ const shape = (tracked: TrackedSeries) => ({
   watches: tracked.watches.map((watch) => `${watch.season}x${watch.number}@${today(watch.watchedAt)}`).sort(),
 });
 
-test("the Export reads back through the Import without loss (ADR 0003), titles with commas, quotes and line breaks included", () =>
+test("the Export reads back through the Import without loss, titles with commas, quotes and line breaks included", () =>
   forAll(library, (entries) => {
     const unique = [...new Map(entries.map((entry) => [entry.tracked.seriesId, entry])).values()];
     const titles = new Map(unique.map((entry) => [entry.tracked.seriesId, entry.title]));

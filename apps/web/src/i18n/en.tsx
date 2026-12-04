@@ -1,4 +1,4 @@
-import type { EpisodeTitles, SeasonProgress, Status } from "@snug/shared";
+import type { EpisodeTitles, MCP_FEATURES, SeasonProgress, Status } from "@snug/shared";
 import type { ReactNode } from "react";
 
 /** Puts an app's button or menu name in bold inside a sentence. */
@@ -336,7 +336,7 @@ export const en = {
         unwatch: "Marks episodes not watched.",
         rate: "Rates a series or a season.",
         untrack: "Removes a series and everything watched in it, for good.",
-      },
+      } satisfies Record<(typeof MCP_FEATURES)[number][1], string>,
     },
   },
   play: {
