@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.22.3](https://github.com/mathieuletyrant/snug/compare/v0.22.2...v0.22.3) (2026-12-04)
+
+
+### ⚡ Performance
+
+* **server:** 10x faster home and library, plus property tests ([#108](https://github.com/mathieuletyrant/snug/issues/108)) ([1c6bd47](https://github.com/mathieuletyrant/snug/commit/1c6bd47bfa3c98b7acaf34f14d70800409351c47))
+
 ## [0.22.2](https://github.com/mathieuletyrant/snug/compare/v0.22.1...v0.22.2) (2026-11-23)
 
 
