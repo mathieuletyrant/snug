@@ -76,7 +76,7 @@ export class NotificationService implements Notifier {
     ]);
   }
 
-  /** ntfy is set for the instance, so only the admin's notifications go there (ADR 0004). */
+  /** ntfy is set for the instance, so only the admin's notifications go there. */
   private async toNtfy(userId: string, notification: Notification) {
     const config = this.isAdmin(userId) ? this.ntfy.config() : null;
     if (!config) return;

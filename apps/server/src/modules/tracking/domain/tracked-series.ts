@@ -38,7 +38,7 @@ export const hasAired = (e: { airDate: string | null }, today: string) => e.airD
 
 type Dated = EpisodeRef & { airDate: string | null };
 
-/** A TrackedSeries on a Day (see `TrackedSeries.onDay`); the words are the GLOSSARY's. */
+/** A TrackedSeries on a Day (see `TrackedSeries.onDay`); the words are the domain's. */
 export interface OnDay<E extends Dated> {
   next: E | null;
   /** Watching with the Next Episode aired, or Saving up with enough saved; always false for other Statuses. */

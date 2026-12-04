@@ -23,7 +23,7 @@ export interface Series {
 }
 
 /**
- * Gives Episodes their Absolute number (see GLOSSARY). TMDB numbers some Series across seasons already (One
+ * Gives Episodes their Absolute number. TMDB numbers some Series across seasons already (One
  * Piece's season 23 starts at 1156) and others from 1 in every season: a season whose first number is past the
  * Episodes before it keeps its numbers, any other one counts on from them. `all` is every Episode of the Series.
  */
