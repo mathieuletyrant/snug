@@ -44,6 +44,8 @@ export function parseImportFile(json: unknown): ImportEntry[] {
   }
   for (const watch of file.episodeWatches) {
     if (watch.seasonNumber === 0) continue; // specials are not tracked
+    // Not an Episode Snug can number (and the CSV Export could not be read back): skipped, not the whole file.
+    if (watch.seasonNumber < 0 || watch.episodeNumber < 1) continue;
     const entry = entries.get(watch.showTmdbId) ?? { seriesId: watch.showTmdbId, status: "watching", watches: [] };
     entry.watches.push({ season: watch.seasonNumber, number: watch.episodeNumber, watchedAt: watch.watchedAt });
     entries.set(watch.showTmdbId, entry);
