@@ -25,7 +25,14 @@ export interface Timeline {
 }
 
 export const compareEpisodes = (a: EpisodeRef, b: EpisodeRef) => a.season - b.season || a.number - b.number;
-const keyOf = (e: EpisodeRef) => `${e.season}x${e.number}`;
+/**
+ * One key per Episode: a number (cheaper Map lookups) for every real Episode, a string for anything outside that
+ * range, so two Episodes never share a key.
+ */
+const keyOf = (e: EpisodeRef): number | string =>
+  Number.isInteger(e.season) && Number.isInteger(e.number) && e.number >= 0 && e.number < 1_000_000
+    ? e.season * 1_000_000 + e.number
+    : `${e.season}x${e.number}`;
 /** Aired: the air date is today or earlier, `today` being the instance's day (see `shared/day.ts`). */
 export const hasAired = (e: { airDate: string | null }, today: string) => e.airDate !== null && e.airDate <= today;
 
@@ -54,7 +61,7 @@ export class TrackedSeries {
     readonly userId: string,
     readonly seriesId: number,
     private _status: Status,
-    private readonly _watches: Map<string, Watch>,
+    private readonly _watches: Map<number | string, Watch>,
     readonly addedAt: Date,
     private _savingTarget: SavingTarget = 0,
     private readonly _ratings = new Map<number, number>(),
@@ -182,7 +189,7 @@ export class TrackedSeries {
 
   get lastWatchedAt(): Date | null {
     let last: Date | null = null;
-    for (const watch of this._watches.values()) if (!last || watch.watchedAt > last) last = watch.watchedAt;
+    for (const watch of this._watches.values()) if (!last || watch.watchedAt.getTime() > last.getTime()) last = watch.watchedAt;
     return last;
   }
 

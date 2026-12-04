@@ -270,7 +270,7 @@ export class TrackingService {
       });
       seasons.set(episode.season, season);
     }
-    const { loaded: _, ...card } = this.card(tracked, series, this.preferences(userId).newForDays);
+    const { loaded: _, ...card } = this.card(tracked, series, this.preferences(userId).newForDays, day);
     return {
       ...card,
       tracked: !!found,
@@ -381,12 +381,13 @@ export class TrackingService {
   private async cards(userId: string, list: TrackedSeries[]): Promise<SeriesCard[]> {
     const catalog = await this.catalog.getMany(list.map((tracked) => tracked.seriesId));
     const { newForDays } = this.preferences(userId);
-    return list.map((tracked) => this.card(tracked, catalog.get(tracked.seriesId), newForDays));
+    const day = today(this.now());
+    return list.map((tracked) => this.card(tracked, catalog.get(tracked.seriesId), newForDays, day));
   }
 
-  private card(t: TrackedSeries, series: Series | undefined, newForDays: number): SeriesCard {
-    const day = today(this.now());
+  private card(t: TrackedSeries, series: Series | undefined, newForDays: number, day: string): SeriesCard {
     const aired = series ? this.aired(series, day) : [];
+    const unwatched = aired.filter((episode) => !t.hasWatched(episode));
     const onDay = series
       ? t.onDay(series, day, newForDays)
       : { next: null, ready: false, airing: { kind: "tba" } as const, saving: null, fresh: false, choosable: [...STATUSES] };
@@ -405,10 +406,10 @@ export class TrackingService {
       next: onDay.next && numbered(onDay.next),
       absoluteNumbering: t.absoluteNumbering,
       progress: t.progress && numbered(t.progress),
-      watchedCount: aired.filter((episode) => t.hasWatched(episode)).length,
+      watchedCount: aired.length - unwatched.length,
       airedCount: aired.length,
       rating: t.ratingOf(),
-      minutesLeft: Math.round(aired.filter((episode) => !t.hasWatched(episode)).reduce((sum, episode) => sum + (episode.runtime ?? average), 0)),
+      minutesLeft: Math.round(unwatched.reduce((sum, episode) => sum + (episode.runtime ?? average), 0)),
       ahead: series && onDay.ready && onDay.next && average ? this.ahead(t, series, onDay.next, aired, average) : [],
       lastWatchedAt: t.lastWatchedAt?.toISOString() ?? null,
     };
