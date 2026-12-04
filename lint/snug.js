@@ -4,7 +4,7 @@ const ITERATORS = new Set(["map", "flatMap", "filter", "forEach", "find", "findI
 const MESSAGE = "Name the iteration variable after what it holds (`episodes.map((episode) => …)`); `_` if unused.";
 const isSingleLetter = (node) => node?.type === "Identifier" && /^[a-zA-Z]$/.test(node.name);
 
-// Words the domain replaced with its own terms (Watch, Next Episode, Absolute number, Air date, Paused, Time budget…).
+// GLOSSARY.md's _Avoid_ words that can't mean anything else; the ambiguous ones ("title", "show") stay prose.
 const AVOIDED = /scrobble|up ?next|arc ?mode|anime ?mode|global ?number|overall ?number|library ?entry|release ?date|on ?hold|free ?time/i;
 
 export default {
@@ -35,7 +35,7 @@ export default {
       create(context) {
         const check = (node, text) => {
           const found = typeof text === "string" && text.match(AVOIDED);
-          if (found) context.report({ node, message: `"${found[0]}" is not a Snug word: use the domain term (Watch, Next Episode, Absolute number, Air date, Paused, Time budget…).` });
+          if (found) context.report({ node, message: `"${found[0]}" is a word GLOSSARY.md says to avoid: use its term.` });
         };
         return {
           Identifier: (node) => check(node, node.name),

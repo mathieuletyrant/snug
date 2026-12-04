@@ -1,6 +1,6 @@
 import type { AheadEpisode, SeriesCard } from "@snug/shared";
 
-/** One Ready Series and as many of its Episodes as fit a Time budget. */
+/** One Ready Series and as many of its Episodes as fit a Time budget (see GLOSSARY). */
 export interface Pick {
   card: SeriesCard;
   episodes: AheadEpisode[];

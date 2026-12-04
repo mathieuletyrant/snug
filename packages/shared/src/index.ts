@@ -8,7 +8,7 @@ export interface EpisodeRef {
   number: number;
 }
 
-/** An Episode with its Absolute number: its rank across the whole Series. */
+/** An Episode with its Absolute number: its rank across the whole Series (see GLOSSARY). */
 export type Numbered<E extends EpisodeRef = EpisodeRef> = E & { absolute: number };
 
 export interface Episode extends EpisodeRef {
@@ -22,7 +22,7 @@ export interface Episode extends EpisodeRef {
 /** An Aired Episode ahead, for a Pick: its runtime, or the Series' average when TMDB has none. */
 export type AheadEpisode = Numbered & { minutes: number; seasonEnd: boolean };
 
-/** The Time budgets a Pick can be asked for, in minutes. */
+/** The Time budgets a Pick can be asked for, in minutes (see GLOSSARY). */
 export const TIME_BUDGETS = [20, 30, 45, 60] as const;
 export type TimeBudget = (typeof TIME_BUDGETS)[number];
 
