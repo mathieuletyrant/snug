@@ -23,7 +23,7 @@ export const bold = (text: string) => <b className="text-text">{text}</b>;
 
 /** A setup step from the catalog, with its names in bold. */
 export const steps = (list: readonly ((b: typeof bold) => ReactNode)[]) =>
-  list.map((step, i) => <li key={i}>{step(bold)}</li>);
+  list.map((step, index) => <li key={index}>{step(bold)}</li>);
 
 /** An integration's settings from `path`, and replacing its secret URL (`path/rotate`). */
 export function useIntegration<T>(path: string, refetchInterval?: number) {

@@ -36,7 +36,7 @@ const series = (tmdbId: number, ended: boolean, airDates: (string | null)[]): Se
   posterPath: null,
   backdropPath: null,
   ended,
-  episodes: airDates.map((airDate, i) => ({ season: 1, number: i + 1, name: `E${i + 1}`, airDate })),
+  episodes: airDates.map((airDate, index) => ({ season: 1, number: index + 1, name: `E${index + 1}`, airDate })),
   fetchedAt: now,
 });
 

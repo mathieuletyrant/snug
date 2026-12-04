@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "jsPlugins": [
+    "./lint/snug.js"
+  ],
+  "rules": {
+    "snug/iteration-names": "error",
+    "no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ],
+    "snug/glossary-words": "error"
+  },
+  "ignorePatterns": [
+    "apps/server/drizzle/**",
+    "lint/**"
+  ]
+}

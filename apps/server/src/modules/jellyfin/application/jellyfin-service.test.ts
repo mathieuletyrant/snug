@@ -28,7 +28,7 @@ const watched = (n: number) => ({
 
 test("a burst of ignored calls never pushes Watched ones out of the history", async () => {
   const { db, service } = setup();
-  db.insert(jellyfinEvents).values(Array.from({ length: 150 }, (_, i) => watched(i))).run();
+  db.insert(jellyfinEvents).values(Array.from({ length: 150 }, (_, index) => watched(index))).run();
 
   for (let i = 0; i < 120; i++) await service.handle("token", { NotificationType: "UserDataSaved", Name: "Episode 1" });
 

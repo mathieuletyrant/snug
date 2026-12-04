@@ -1,7 +1,7 @@
 import { PosterTileSkeleton } from "./poster-tile";
 import { POSTER_GRID, Skeleton } from "./ui";
 
-const times = (n: number) => Array.from({ length: n }, (_, i) => i);
+const times = (count: number) => Array.from({ length: count }, (_, index) => index);
 
 function TitleSkeleton() {
   return <Skeleton className="mb-6 h-9 w-56" />;
